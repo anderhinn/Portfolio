@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+                                 https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+             version="3.2">
+
+    <!-- "POS" is the name HibernateSalesSystemDAO uses to find this configuration -->
+    <persistence-unit name="POS" transaction-type="RESOURCE_LOCAL">
+
+        <!-- All classes that are JPA entities (have @Entity) -->
+        <class>ee.ut.math.tvt.salessystem.dataobjects.StockItem</class>
+        <class>ee.ut.math.tvt.salessystem.dataobjects.SoldItem</class>
+        <class>ee.ut.math.tvt.salessystem.dataobjects.Purchase</class>
+
+        <properties>
+            <!-- HSQLDB connection: the server started with "gradlew hsql", database "POS" -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.hsqldb.jdbcDriver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:hsqldb:hsql://localhost/POS"/>
+
+            <!-- Uncomment to see the SQL that Hibernate generates -->
+            <!--
+            <property name="hibernate.show_sql" value="true"/>
+            -->
+
+
+            <!-- Create missing tables and keep existing data -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+        </properties>
+    </persistence-unit>
+</persistence>

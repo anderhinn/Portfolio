@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.control.TitledPane?>
+
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Region?>
+<TitledPane xmlns:fx="http://javafx.com/fxml"
+            text="Team"
+            alignment="CENTER"
+            collapsible="false">
+
+    <content>
+        <HBox alignment="CENTER_LEFT" spacing="40" styleClass="sub_background">
+            <children>
+                <GridPane hgap="30" vgap="20">
+                    <Label text="Team name" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <Label text="Team leader" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <Label text="Team leader email" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <Label text="Team members" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+
+                    <Label fx:id="teamNameLabel" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label fx:id="teamleaderLabel" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label fx:id="emailLabel" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <Label fx:id="membersLabel" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                </GridPane>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <ImageView fx:id="logoImageView"
+                           fitWidth="230"
+                           preserveRatio="true"/>
+
+            </children>
+        </HBox>
+    </content>
+
+</TitledPane>

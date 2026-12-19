@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.BorderPane?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8.0.102"
+            xmlns:fx="http://javafx.com/fxml/1"
+            >
+
+    <center>
+        <TabPane fx:id="tabPane">
+
+            <tabs>
+
+                <Tab fx:id="purchaseTab"
+                     text="Point-of-sale"
+                     closable="false"/>
+
+                <Tab fx:id="stockTab"
+                     text="Warehouse"
+                     closable="false"/>
+
+                <Tab fx:id="historyTab"
+                     text="History"
+                     closable="false"/>
+
+                <Tab fx:id="teamTab"
+                     text="Team"
+                     closable="false"/>
+
+            </tabs>
+
+        </TabPane>
+    </center>
+
+</BorderPane>

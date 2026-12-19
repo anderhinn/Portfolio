@@ -1,0 +1,324 @@
+/* ------------------------------------
+ * Color palette (looked-up colors)
+ * ------------------------------------ */
+.root {
+
+    -b-color:         #FF9C5F;   /* base */
+    -sb-color:        #558188;   /* sub background s */
+    -main-text-color: #FFEBCD;   /* text on dark backgrounds */
+    -control-color:   #5FA292;   /* controls default bg */
+    -title-color:     #253939;   /* titles / dark accents */
+
+    /* app background (gradient) */
+    -fx-background-color: linear-gradient(from 25% 100% to 100% 25%, -b-color, -main-text-color);
+    -fx-text-base-color:  -main-text-color;
+}
+
+/* ------------------------------------
+ * Generic backgrounds & headings
+ * ------------------------------------ */
+.background        { -fx-background-color: -b-color; }
+.sub_background    { -fx-background-color: -sb-color; }
+
+.header {
+    -fx-font-size: 42pt;
+    -fx-font-family: "Segoe UI Light";
+    -fx-text-fill: -main-text-color;
+}
+
+.item-title {
+    -fx-font-size: 11pt;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: -main-text-color;
+    -fx-opacity: 0.6;
+}
+
+.background_style {
+    -fx-background-color: linear-gradient(from 25% 100% to 100% 25%, -b-color, -main-text-color);
+}
+
+.label {
+    -fx-text-fill: -main-text-color;
+    -fx-font-weight: 600;
+    -fx-font-family: "Segoe UI Semibold";
+}
+
+.table-view .column-header .label {
+    -fx-font-family: "Segoe UI";
+    -fx-font-weight: bold;
+}
+
+/* ------------------------------------
+ * Text inputs
+ * ------------------------------------ */
+.text-field,
+.password-field,
+.text-area {
+    -fx-background-color: -control-color;
+    -fx-background-radius: 0;
+    -fx-text-fill: -main-text-color;
+    -fx-highlight-fill: derive(-b-color, 20%);
+    -fx-highlight-text-fill: -title-color;
+    -fx-prompt-text-fill: rgba(255,255,255,0.55);
+    -fx-border-color: transparent transparent rgba(0,0,0,0.25) transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.text-field:focused,
+.password-field:focused,
+.text-area:focused {
+    -fx-background-color: -b-color;
+    -fx-border-color: transparent transparent rgba(255,255,255,0.4) transparent;
+}
+
+/* ------------------------------------
+ * Buttons
+ * ------------------------------------ */
+.button {
+    -fx-background-color: linear-gradient(to bottom, -control-color, derive(-control-color, -15%));
+    -fx-text-fill: -main-text-color;
+    -fx-background-radius: 6;
+    -fx-padding: 0.5em 1em;
+    -fx-border-color: rgba(255,255,255,0.18);
+    -fx-border-radius: 6;
+    -fx-font-weight: 600;
+    -fx-font-family: "Segoe UI Semibold";
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(to bottom, derive(-control-color, 10%), -control-color);
+}
+
+.button:pressed {
+    -fx-background-color: derive(-control-color, -20%);
+}
+
+.button:default {
+    -fx-background-color: linear-gradient(to bottom, -b-color, derive(-b-color, -15%));
+}
+
+.button:default:hover {
+    -fx-background-color: linear-gradient(to bottom, derive(-b-color, 10%), -b-color);
+}
+
+/* ------------------------------------
+ * CheckBox & RadioButton
+ * ------------------------------------ */
+.check-box, .radio-button {
+    -fx-text-fill: -main-text-color;
+    -fx-mark-color: -main-text-color;
+}
+
+.check-box .box {
+    -fx-background-color: -control-color;
+    -fx-border-color: rgba(255,255,255,0.25);
+    -fx-border-style: solid; /* fixed from -fx-borders-style */
+    -fx-background-radius: 3;
+    -fx-border-radius: 3;
+}
+
+.check-box:selected .box,
+.radio-button:selected .radio {
+    -fx-background-color: -b-color;
+}
+
+.radio-button .radio {
+    -fx-background-color: -control-color;
+    -fx-border-color: rgba(255,255,255,0.25);
+}
+
+/* ------------------------------------
+ * ComboBox & ChoiceBox
+ * ------------------------------------ */
+.combo-box-base, .choice-box {
+    -fx-background-color: -control-color;
+    -fx-text-fill: -main-text-color;
+    -fx-background-radius: 4;
+    -fx-border-color: rgba(255,255,255,0.18);
+    -fx-border-radius: 4;
+}
+
+.combo-box-base:focused, .choice-box:focused {
+    -fx-background-color: -b-color;
+}
+
+/* ------------------------------------
+ * Tables
+ * ------------------------------------ */
+.table-view {
+    -fx-background-color: -sb-color;
+    -fx-control-inner-background: derive(-sb-color, -6%);
+    -fx-table-cell-border-color: rgba(255,255,255,0.08);
+    -fx-padding: 0;
+}
+
+.table-view:focused {
+    -fx-background-color: -sb-color;
+}
+
+.table-row-cell {
+    -fx-background-color: -fx-control-inner-background;
+    -fx-text-fill: -main-text-color;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: derive(-fx-control-inner-background, -3%);
+}
+
+.table-row-cell:selected {
+    -fx-background-color: derive(-b-color, -15%);
+    -fx-text-fill: -title-color;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: derive(-sb-color, -10%);
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-size: 28px;
+    -fx-background-color: transparent;
+    -fx-border-color: rgba(255,255,255,0.12);
+    -fx-border-width: 0 0 1 0;
+    -fx-text-fill: -main-text-color;
+}
+
+/* ------------------------------------
+ * Tabs
+ * ------------------------------------ */
+.tab-pane {
+    -fx-background-color: -sb-color;
+}
+
+.tab-pane .tab-header-area {
+    -fx-background-color: derive(-sb-color, -8%);
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-text-base-color: -main-text-color;
+    -fx-padding: 0.5em 1em;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: linear-gradient(to bottom, -b-color, derive(-b-color, -15%));
+}
+
+.tab-pane .tab-label {
+    -fx-text-fill: -title-color;
+}
+
+/* ------------------------------------
+ * Menus
+ * ------------------------------------ */
+.menu-bar {
+    -fx-background-color: derive(-sb-color, -8%);
+}
+
+.context-menu {
+    -fx-background-color: derive(-sb-color, -12%);
+    -fx-text-fill: -main-text-color;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-padding: 0.3em 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 12, 0.2, 0, 2);
+}
+
+.menu-item {
+    -fx-text-fill: -main-text-color;
+    -fx-padding: 0.5em 1.2em;
+}
+
+.menu-item:focused {
+    -fx-background-color: derive(-b-color, -15%);
+}
+
+/* ------------------------------------
+ * Lists & Trees
+ * ------------------------------------ */
+.list-view, .tree-view {
+    -fx-background-color: -sb-color;
+    -fx-control-inner-background: derive(-sb-color, -6%);
+}
+
+.list-cell, .tree-cell {
+    -fx-text-fill: -main-text-color;
+}
+
+.list-cell:selected, .tree-cell:selected {
+    -fx-background-color: derive(-b-color, -15%);
+    -fx-text-fill: -title-color;
+}
+
+/* ------------------------------------
+ * SplitPane
+ * ------------------------------------ */
+.split-pane .split-pane-divider {
+    -fx-background-color: rgba(255,255,255,0.2);
+    -fx-padding: 0.25em;
+    -fx-pref-width: 1; /* semicolon was missing in many examples */
+}
+
+/* ------------------------------------
+ * Titled Pane
+ * ------------------------------------ */
+.titled-pane > .title > .text {
+    -fx-fill: -title-color;
+}
+
+
+/* ------------------------------------
+ * ScrollBars
+ * ------------------------------------ */
+.scroll-bar:horizontal, .scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .track {
+    -fx-background-color: rgba(255,255,255,0.12);
+    -fx-background-radius: 2;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: rgba(255,255,255,0.35);
+    -fx-background-radius: 2;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: rgba(255,255,255,0.5);
+}
+
+/* ------------------------------------
+ * Tooltips
+ * ------------------------------------ */
+.tooltip {
+    -fx-background-color: derive(-title-color, 250%);
+    -fx-text-fill: -title-color;
+    -fx-background-radius: 6;
+    -fx-padding: 0.5em 0.75em;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 10, 0.2, 0, 2);
+}
+
+/* ------------------------------------
+ * Progress Indicators
+ * ------------------------------------ */
+.progress-bar {
+    -fx-accent: -b-color;
+}
+
+.progress-indicator {
+    -fx-progress-color: -b-color;
+}
+
+/* ------------------------------------
+ * StatusBar / Footer (if you use one)
+ * ------------------------------------ */
+.status-bar {
+    -fx-background-color: derive(-sb-color, -8%);
+    -fx-text-fill: -main-text-color;
+    -fx-padding: 0.4em 0.8em;
+}
+
+.total_sum {
+    -fx-text-fill: -title-color;
+    -fx-font-weight: bold;
+}

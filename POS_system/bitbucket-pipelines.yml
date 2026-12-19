@@ -1,0 +1,20 @@
+image: eclipse-temurin:25-jdk
+
+pipelines:
+  default:
+    - step:
+        name: Run Gradle tests
+        caches:
+          - gradle
+        script:
+          - chmod +x gradlew
+          - ./gradlew hsql --no-daemon > /tmp/hsql.log 2>&1 &
+          - |
+            for i in $(seq 1 30); do
+              if bash -c 'echo > /dev/tcp/127.0.0.1/9001' 2>/dev/null; then
+                break
+              fi
+              sleep 2
+            done
+          - cat /tmp/hsql.log
+          - ./gradlew test --no-daemon

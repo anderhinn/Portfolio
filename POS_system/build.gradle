@@ -1,0 +1,51 @@
+apply plugin: 'java'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+version = '1.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // HW5: database support
+    implementation 'org.hsqldb:hsqldb:2.7.4'                              // the database itself
+    implementation 'org.hibernate.orm:hibernate-core:7.4.13.Final'        // maps Java objects to tables
+    implementation 'jakarta.persistence:jakarta.persistence-api:3.2.0'    // JPA annotations (@Entity, @Id, ...)
+
+    // Logging (already here since HW4, same version as in the assignment)
+    implementation group: 'org.apache.logging.log4j', name: 'log4j-api', version: '2.26.1'
+    implementation group: 'org.apache.logging.log4j', name: 'log4j-core', version: '2.26.1'
+
+    // Tests
+    testImplementation platform('org.junit:junit-bom:6.1.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.mockito:mockito-core:5.23.0'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+// HW5: starts the HSQLDB database server. Run it BEFORE starting the application.
+tasks.register('hsql', JavaExec) {
+    mainClass.set('org.hsqldb.Server')
+    classpath = sourceSets.main.runtimeClasspath
+
+    def databasePath = "${projectDir}/data/POSdb"
+    args = ['-database.0', databasePath, '-dbname.0', 'POS']
+}
+
+// HW5: opens a window to look at the database tables. The server must be running.
+tasks.register('dbManager', JavaExec) {
+    dependsOn('classes')
+    mainClass.set('org.hsqldb.util.DatabaseManagerSwing')
+    classpath = sourceSets.main.runtimeClasspath
+    args = ['--user', 'sa', '--url', 'jdbc:hsqldb:hsql://localhost/POS']
+}
